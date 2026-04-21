@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Polish Extension - All Checks Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; border: 1px solid #ddd; padding: 15px; border-radius: 5px; }
+        textarea { width: 100%; height: 80px; font-size: 16px; padding: 10px; margin: 10px 0; }
+        .test-text { background: #f9f9f9; padding: 10px; margin: 5px 0; font-family: monospace; }
+        .expected { color: #666; font-style: italic; }
+        h3 { color: #333; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <h1>Polish Extension - Comprehensive Test Page</h1>
+    
+    <div class="instructions" style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        <h3>Testing Instructions:</h3>
+        <ol>
+            <li>Open Chrome DevTools (F12) → Console tab</li>
+            <li>Type or paste test text into each textarea</li>
+            <li>Look for console messages starting with "Worker:"</li>
+            <li>Check for red numbered indicators (1, 2, 3...) in textarea corners</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 1: Double Spaces</h3>
+        <div class="test-text">This  has  double  spaces</div>
+        <div class="expected">Expected: 3 issues (whitespace type)</div>
+        <textarea placeholder="Type or paste: This  has  double  spaces"></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 2: Article Errors (a/an)</h3>
+        <div class="test-text">I saw a elephant and a apple. This is an car and an university.</div>
+        <div class="expected">Expected: 4 issues (article type)</div>
+        <textarea placeholder="Type or paste: I saw a elephant and a apple. This is an car and an university."></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 3: Subject-Verb Agreement</h3>
+        <div class="test-text">He are going home. She were here yesterday. It have problems.</div>
+        <div class="expected">Expected: 3 issues (agreement type)</div>
+        <textarea placeholder="Type or paste: He are going home. She were here yesterday. It have problems."></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 4: Run-on Sentences (>28 words)</h3>
+        <div class="test-text">This is a very long sentence that goes on and on and on and has way too many words and should probably be broken up into smaller sentences because it is getting really hard to read and understand what the main point is supposed to be here.</div>
+        <div class="expected">Expected: 1 issue (clarity type, covers whole sentence)</div>
+        <textarea placeholder="Type or paste the long sentence above"></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 5: All Errors Combined</h3>
+        <div class="test-text">This  has  double  spaces and a elephant. He are going to write an very long sentence that goes on and on and on and has way too many words and should probably be broken up into smaller sentences because it is getting really hard to read.</div>
+        <div class="expected">Expected: Multiple issues (whitespace + article + agreement + clarity)</div>
+        <textarea placeholder="Type or paste the combined test above"></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 6: Edge Cases</h3>
+        <div class="test-text">I need an hour and an honest answer about an MBA program.</div>
+        <div class="expected">Expected: 0 issues (these are correct uses of "an")</div>
+        <textarea placeholder="Type or paste: I need an hour and an honest answer about an MBA program."></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 7: Silent H Words</h3>
+        <div class="test-text">It was an honor to receive an heir to the throne for an hour of an honest conversation.</div>
+        <div class="expected">Expected: 0 issues (all silent h words should use "an")</div>
+        <textarea placeholder="Type or paste: It was an honor to receive an heir to the throne for an hour of an honest conversation."></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 8: Common Acronyms</h3>
+        <div class="test-text">She got an MBA, an MRI scan, and works for an FBI agent with an API key.</div>
+        <div class="expected">Expected: 0 issues (acronyms with vowel sounds should use "an")</div>
+        <textarea placeholder="Type or paste: She got an MBA, an MRI scan, and works for an FBI agent with an API key."></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 9: Mixed Article Errors</h3>
+        <div class="test-text">I need a hour, a honest opinion, a MBA degree, and a FBI badge.</div>
+        <div class="expected">Expected: 4 issues (should all be "an" instead of "a")</div>
+        <textarea placeholder="Type or paste: I need a hour, a honest opinion, a MBA degree, and a FBI badge."></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 10: University Words (Consonant Sound)</h3>
+        <div class="test-text">He attends a university, wears a uniform, and is a unique individual with a usual routine.</div>
+        <div class="expected">Expected: 0 issues (u-words with consonant sounds should use "a")</div>
+        <textarea placeholder="Type or paste: He attends a university, wears a uniform, and is a unique individual with a usual routine."></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 11: Complex Agreement Errors</h3>
+        <div class="test-text">He are tired, she were late, it have problems, he were confused, she are happy, it were broken.</div>
+        <div class="expected">Expected: 6 issues (all subject-verb disagreements)</div>
+        <textarea placeholder="Type or paste: He are tired, she were late, it have problems, he were confused, she are happy, it were broken."></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 12: Multiple Whitespace Issues</h3>
+        <div class="test-text">This   has   three   spaces  and  two  spaces    and    four    spaces.</div>
+        <div class="expected">Expected: 6 issues (different amounts of extra spaces)</div>
+        <textarea placeholder="Type or paste the text above with multiple spaces"></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 13: Very Long Run-on Sentence</h3>
+        <div class="test-text">This sentence is extremely long and goes on and on and on and keeps going without any breaks or pauses and just continues to ramble about various topics without any clear structure or organization and becomes very difficult to follow and understand because there are no natural breaking points where the reader can pause and process the information being presented which makes it a perfect example of a run-on sentence that should definitely be broken up into smaller more manageable pieces.</div>
+        <div class="expected">Expected: 1 issue (clarity - 72 words, way over 28 limit)</div>
+        <textarea placeholder="Type or paste the very long sentence above"></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 14: Everything Wrong</h3>
+        <div class="test-text">He  are  going  to  a  elephant  zoo  where  she  were  planning  to  see  a  honest  elephant  trainer  who  works  for  a  FBI  wildlife  program  and  it  have  been  a  very  long  day  with  lots  of  walking  and  talking  and  learning  about  different  animals  and  their  habitats  and  behaviors  which  is  really  interesting  but  also  quite  exhausting  when  you  spend  the  entire  day  doing  it.</div>
+        <div class="expected">Expected: Many issues (whitespace + agreement + articles + clarity)</div>
+        <textarea placeholder="Type or paste the mega-error text above"></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 15: Tricky Cases</h3>
+        <div class="test-text">An European vacation, an one-time offer, an U.S. citizen, and an X-ray technician.</div>
+        <div class="expected">Expected: 4 issues (should be "A European", "a one-time", "a U.S.", "an X-ray" - but X-ray is tricky!)</div>
+        <textarea placeholder="Type or paste: An European vacation, an one-time offer, an U.S. citizen, and an X-ray technician."></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 16: Perfect Grammar</h3>
+        <div class="test-text">She is going to a university where he was studying. They have an honest discussion about an MBA program that takes an hour to complete.</div>
+        <div class="expected">Expected: 0 issues (all grammar should be correct)</div>
+        <textarea placeholder="Type or paste: She is going to a university where he was studying. They have an honest discussion about an MBA program that takes an hour to complete."></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 17: Edge Case Sentences</h3>
+        <div class="test-text">This sentence has exactly twenty-eight words which should be right at the limit for run-on detection testing purposes.</div>
+        <div class="expected">Expected: 0 issues (exactly 28 words - at the limit but not over)</div>
+        <textarea placeholder="Type or paste the 28-word sentence above"></textarea>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 18: Mixed Real-World Example</h3>
+        <div class="test-text">I need  a elephant  for an birthday party. He are planning a hour-long event with a honest clown and a FBI costume contest.</div>
+        <div class="expected">Expected: Multiple issues (spaces, articles, agreement)</div>
+        <textarea placeholder="Type or paste the real-world example above"></textarea>
+    </div>
+
+    <script>
+        console.log("Polish Test: Comprehensive test page loaded");
+        
+        // Add logging for all input events
+        document.addEventListener('input', (e) => {
+            if (e.target.tagName === 'TEXTAREA') {
+                console.log("Polish Test: Input on textarea, value length:", e.target.value.length);
+                console.log("Polish Test: Current text:", JSON.stringify(e.target.value));
+            }
+        });
+    </script>
+</body>
+</html>

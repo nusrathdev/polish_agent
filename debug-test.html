@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Polish Extension Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-area { margin: 20px 0; }
+        textarea { width: 100%; height: 100px; font-size: 16px; padding: 10px; }
+        .instructions { background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Polish Extension Debug Test</h1>
+    
+    <div class="instructions">
+        <h3>Debug Steps:</h3>
+        <ol>
+            <li>Open Chrome DevTools (F12)</li>
+            <li>Go to Console tab</li>
+            <li>Type in the text areas below</li>
+            <li>Look for "Polish:" messages in console</li>
+        </ol>
+    </div>
+
+    <div class="test-area">
+        <h3>Test 1: Double Spaces</h3>
+        <textarea placeholder="Type: This  has  double  spaces"></textarea>
+    </div>
+
+    <div class="test-area">
+        <h3>Test 2: Article Errors</h3>
+        <textarea placeholder="Type: I saw a elephant and a apple"></textarea>
+    </div>
+
+    <div class="test-area">
+        <h3>Test 3: Subject-Verb Agreement</h3>
+        <textarea placeholder="Type: He are going and she were here"></textarea>
+    </div>
+
+    <div class="test-area">
+        <h3>Test 4: All Errors Combined</h3>
+        <textarea placeholder="Type: This  has  double  spaces and a elephant. He are going to fix it."></textarea>
+    </div>
+
+    <div class="test-area">
+        <h3>Test 5: Simple Text Input</h3>
+        <input type="text" placeholder="Type: This  has  double  spaces" style="width: 100%; font-size: 16px; padding: 10px;">
+    </div>
+
+    <script>
+        // Add some debug logging
+        console.log("Polish Test Page: Page loaded");
+        
+        // Listen for any input events
+        document.addEventListener('input', (e) => {
+            console.log("Polish Test Page: Input detected on", e.target.tagName, "value:", e.target.value);
+        });
+    </script>
+</body>
+</html>
